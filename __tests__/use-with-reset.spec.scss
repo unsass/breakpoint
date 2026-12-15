@@ -43,10 +43,12 @@
         }
     }
 
-    @include it("Should output down() content without media query on a zero token.") {
+    @include it("Should output nothing for down() on a zero token, since no width is below 0.") {
         @include assert {
             @include output(false) {
                 .test {
+                    width: 100%;
+
                     @include breakpoint.down("mobile") {
                         color: darkcyan;
                     }
@@ -55,7 +57,47 @@
 
             @include expect(false) {
                 .test {
-                    color: darkcyan;
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    @include it("Should bound only() by the next token alone on a zero token.") {
+        @include assert {
+            @include output(false) {
+                .test {
+                    @include breakpoint.only("mobile") {
+                        color: darkcyan;
+                    }
+                }
+            }
+
+            @include expect(false) {
+                @media (max-width: 767.98px) {
+                    .test {
+                        color: darkcyan;
+                    }
+                }
+            }
+        }
+    }
+
+    @include it("Should bound between() by the upper token alone from a zero token.") {
+        @include assert {
+            @include output(false) {
+                .test {
+                    @include breakpoint.between("mobile", "desktop") {
+                        color: darkcyan;
+                    }
+                }
+            }
+
+            @include expect(false) {
+                @media (max-width: 959.98px) {
+                    .test {
+                        color: darkcyan;
+                    }
                 }
             }
         }

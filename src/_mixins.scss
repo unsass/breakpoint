@@ -54,7 +54,7 @@
 /// Apply styles below the given token's width.
 ///
 /// The upper bound is offset by `0.02px` so it never overlaps `up()` on the same token.
-/// When the token value is `0`, the content is output without a media query.
+/// When the token value is `0`, nothing is output, since no width is below it.
 ///
 /// @example - scss
 ///   .foo {
@@ -89,7 +89,7 @@
         @media (max-width: $max) {
             @content;
         }
-    } @else {
+    } @else if functions.get-value($token) != 0 {
         @content;
     }
 }
@@ -97,7 +97,8 @@
 ///
 /// Apply styles only within the given token's range, from its width up to the next token.
 ///
-/// On the last token there is no upper bound, so it behaves like `up()`.
+/// On the last token there is no upper bound, so it behaves like `up()`. On a token valued `0` there
+/// is no lower bound, so only the `max-width` is kept.
 ///
 /// @example - scss
 ///   .foo {
@@ -140,6 +141,10 @@
         @include up($token) {
             @content;
         }
+    } @else {
+        @media (max-width: $max) {
+            @content;
+        }
     }
 }
 
@@ -159,6 +164,8 @@
 ///       color: darkcyan;
 ///     }
 ///   }
+///
+/// From a token valued `0` there is no lower bound, so only the `max-width` is kept.
 ///
 /// @param {string} $min - Token name for the lower bound (inclusive).
 /// @param {string} $max - Token name for the upper bound; must be larger than `$min`.
@@ -184,6 +191,10 @@
 
     @if $min != null and $max != null {
         @media (min-width: $min) and (max-width: $max) {
+            @content;
+        }
+    } @else if $max != null {
+        @media (max-width: $max) {
             @content;
         }
     }
