@@ -25,7 +25,14 @@ $extend: ();
 // ------------------------------------------------------------------------- //
 
 ///
-/// Consumer tokens, merged into (or replacing) the defaults via `@use ... with`.
+/// Tokens to merge into the defaults, or to use instead of them when `$reset` is `true`.
+///
+/// @example scss
+///   @use "@unsass/breakpoint" with (
+///     $screens: (
+///       "3xl": 1980px
+///     )
+///   );
 ///
 /// @type map
 ///
@@ -34,7 +41,16 @@ $extend: ();
 $screens: () !default;
 
 ///
-/// When `true`, `$screens` replaces the defaults instead of extending them.
+/// Replace the default tokens with `$screens` instead of extending them.
+///
+/// @example scss
+///   @use "@unsass/breakpoint" with (
+///     $screens: (
+///       "mobile": 0,
+///       "desktop": 960px
+///     ),
+///     $reset: true
+///   );
 ///
 /// @type boolean
 ///

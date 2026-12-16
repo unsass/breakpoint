@@ -10,16 +10,16 @@
 ///
 /// Apply styles from the given token's width and up.
 ///
-/// The media query is skipped when the token value is `0`, since it would match every width.
+/// When the token value is `0`, the content is output without a media query, since it matches every width.
 ///
-/// @example - scss
+/// @example scss
 ///   .foo {
-///     @include up("lg") {
+///     @include breakpoint.up("lg") {
 ///       color: darkcyan;
 ///     }
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   @media (min-width: 960px) {
 ///     .foo {
 ///       color: darkcyan;
@@ -30,7 +30,9 @@
 ///
 /// @content Styles applied from the token width and up.
 ///
-/// @see {function} set-min
+/// @throw Invalid token, `$token` doesn't exist.
+///
+/// @see {mixin} down
 ///
 /// @access public
 ///
@@ -56,14 +58,14 @@
 /// The upper bound is offset by `0.02px` so it never overlaps `up()` on the same token.
 /// When the token value is `0`, nothing is output, since no width is below it.
 ///
-/// @example - scss
+/// @example scss
 ///   .foo {
-///     @include down("lg") {
+///     @include breakpoint.down("lg") {
 ///       color: darkcyan;
 ///     }
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   @media (max-width: 959.98px) {
 ///     .foo {
 ///       color: darkcyan;
@@ -74,7 +76,9 @@
 ///
 /// @content Styles applied below the token width.
 ///
-/// @see {function} set-max
+/// @throw Invalid token, `$token` doesn't exist.
+///
+/// @see {mixin} up
 ///
 /// @access public
 ///
@@ -95,19 +99,19 @@
 }
 
 ///
-/// Apply styles only within the given token's range, from its width up to the next token.
+/// Apply styles only within the given token's range, up to the next token.
 ///
-/// On the last token there is no upper bound, so it behaves like `up()`. On a token valued `0` there
-/// is no lower bound, so only the `max-width` is kept.
+/// On the last token there is no upper bound, so it behaves like `up()`.
+/// On a token valued `0` there is no lower bound, so only the `max-width` is kept.
 ///
-/// @example - scss
+/// @example scss
 ///   .foo {
-///     @include only("lg") {
+///     @include breakpoint.only("lg") {
 ///       color: darkcyan;
 ///     }
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   @media (min-width: 960px) and (max-width: 1199.98px) {
 ///     .foo {
 ///       color: darkcyan;
@@ -118,9 +122,10 @@
 ///
 /// @content Styles applied within the token range.
 ///
-/// @see {function} set-min
-/// @see {function} set-max
+/// @throw Invalid token, `$token` doesn't exist.
+///
 /// @see {function} get-next
+/// @see {mixin} between
 ///
 /// @access public
 ///
@@ -151,29 +156,32 @@
 ///
 /// Apply styles between two tokens, from the first one's width up to below the second one's.
 ///
-/// @example - scss
+/// From a token valued `0` there is no lower bound, so only the `max-width` is kept.
+///
+/// @example scss
 ///   .foo {
-///     @include between("md", "xl") {
+///     @include breakpoint.between("md", "xl") {
 ///       color: darkcyan;
 ///     }
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   @media (min-width: 768px) and (max-width: 1199.98px) {
 ///     .foo {
 ///       color: darkcyan;
 ///     }
 ///   }
 ///
-/// From a token valued `0` there is no lower bound, so only the `max-width` is kept.
-///
 /// @param {string} $min - Token name for the lower bound (inclusive).
-/// @param {string} $max - Token name for the upper bound; must be larger than `$min`.
+/// @param {string} $max - Token name for the upper bound, larger than `$min`.
 ///
 /// @content Styles applied between the two tokens.
 ///
-/// @see {function} set-min
-/// @see {function} set-max
+/// @throw Invalid token, `$min` doesn't exist.
+/// @throw Invalid token, `$max` doesn't exist.
+/// @throw Invalid range, `$min` must be smaller than `$max`.
+///
+/// @see {mixin} only
 ///
 /// @access public
 ///
@@ -203,21 +211,25 @@
 ///
 /// Update the tokens at runtime, merging into or replacing the current config.
 ///
-/// Tokens are re-sorted by ascending value afterwards, whatever the declaration order.
+/// Use it when `@use ... with` is not available. Tokens are re-sorted by ascending value afterwards,
+/// whatever the declaration order.
 ///
-/// @example - scss
-///   @include config((
+/// @example scss
+///   @include breakpoint.config((
 ///     "3xl": 1980px
 ///   ));
 ///
-/// @example - scss
-///   @include config((
+/// @example scss
+///   @include breakpoint.config((
 ///     "tablet": 768px,
 ///     "desktop": 960px
 ///   ), true);
 ///
 /// @param {map} $screens [()] - Tokens to merge into (or replace) the current config.
-/// @param {boolean} $reset [false] - When `true`, replace the tokens instead of merging them.
+/// @param {boolean} $reset [false] - Replace the tokens instead of merging them.
+///
+/// @see {variable} screens
+/// @see {variable} reset
 ///
 /// @access public
 ///

@@ -9,9 +9,13 @@
 ///
 /// Get the value of a token.
 ///
+/// @example scss
+///   $value: breakpoint.get-value("lg");
+///   // 960px
+///
 /// @param {string} $token - Token name to look up.
 ///
-/// @return {number | null} The token value, or `null` if the token is unknown.
+/// @return {number | null} The token value, or `null` when the token is unknown.
 ///
 /// @access public
 ///
@@ -21,6 +25,10 @@
 
 ///
 /// Get the token that immediately follows the given one.
+///
+/// @example scss
+///   $token: breakpoint.get-next("md");
+///   // "lg"
 ///
 /// @param {string} $value - Token name to start from.
 ///
@@ -40,6 +48,10 @@
 ///
 /// Get the token that immediately precedes the given one.
 ///
+/// @example scss
+///   $token: breakpoint.get-prev("md");
+///   // "sm"
+///
 /// @param {string} $value - Token name to start from.
 ///
 /// @return {string | null} The previous token name, or `null` for the first or an unknown token.
@@ -57,6 +69,10 @@
 
 ///
 /// Get the map of configured tokens.
+///
+/// @example scss
+///   $screens: breakpoint.get-screens("xs", "2xl");
+///   // ("sm": 480px, "md": 768px, "lg": 960px, "xl": 1200px)
 ///
 /// @param {arglist} $exclude - Token names to exclude from the result.
 ///
@@ -84,8 +100,9 @@
 }
 
 ///
-/// Resolve the `max-width` value for a token, offset by `0.02px` so it never
-/// overlaps the next token's `min-width` on integer widths.
+/// Resolve the `max-width` value for a token.
+///
+/// The value is offset by `0.02px` so it never overlaps the next token's `min-width` on integer widths.
 ///
 /// @param {string} $token - Token name to resolve.
 ///
