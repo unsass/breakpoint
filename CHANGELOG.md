@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.8.1](https://github.com/unsass/breakpoint/compare/v2.8.0...v2.8.1) (2026-12-16)
+
+### Bug Fixes
+
+* **mixins:** handle zero-width tokens in down(), only() and between() ([a6ac10d](https://github.com/unsass/breakpoint/commit/a6ac10dc9fdfcfbe0e269442d5cbdaa0f38c48fd))
+
 ## [2.8.0](https://github.com/unsass/breakpoint/compare/v2.7.0...v2.8.0) (2026-09-18)
 
 ### Bug Fixes
